@@ -1,317 +1,244 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loomvale: creating AI-powered, autonomous design workflows for your product.</title>
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="./support.js"></script>
+<title>Loomvale — AI-powered design studio for tech companies</title>
+<meta name="description" content="Loomvale is a full-stack design studio for fast-growing tech companies: AI integration, UI for AI, brand identity, design systems and AI design agents.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Loomvale — AI-powered design studio">
+<meta property="og:description" content="Full-stack design studio for fast-growing tech companies. Human creativity with the efficiency of a machine.">
+<meta property="og:image" content="https://loomvale.design/assets/img/og-image.jpg">
+<meta property="og:url" content="https://loomvale.design/">
+<link rel="canonical" href="https://loomvale.design/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Science+Gothic:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
-<script src="./image-slot.js"></script>
-<style>
-  html, body { margin: 0; padding: 0; background: #F9FEFF; scroll-behavior: smooth; font-family: Geist, system-ui, sans-serif; color: #020403; }
-  * { box-sizing: border-box; }
-  a { color: #020403; text-decoration: none; }
-  a:hover { color: #020403; text-decoration: underline; }
-  ::selection { background: #020403; color: #F9FEFF; }
-  .nav-toggle { display: none; }
-  .nav-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); }
-  @media (max-width: 768px) {
-    .nav-toggle { display: inline-flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; width: 44px; height: 44px; border-radius: 999px; background: rgba(2, 4, 3, 0.06); cursor: pointer; }
-    .nav-toggle span { display: block; width: 20px; height: 2px; border-radius: 999px; background: #020403; }
-    .nav-links { position: absolute; top: calc(100% + 12px); right: 0; flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 20px; border-radius: 18px; background: rgba(249, 254, 255, 0.96); box-shadow: 0 16px 40px rgba(2, 4, 3, 0.12); display: none; min-width: 170px; }
-    #nav-toggle:checked ~ .nav-links { display: flex; }
-    .nav-links a { font-size: 18px; }
-  }
-  @keyframes lv-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-</style>
-</helmet>
+<div class="page">
+<div class="wrap">
 
-<div style="font-family: Geist, system-ui, sans-serif; color: #020403; background: #F9FEFF; overflow-x: hidden">
+<header class="site-header">
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#brief">Contact</a>
+  </nav>
+</header>
 
-  <!-- HERO + NAV -->
-  <div style="position: relative; min-height: 100vh; display: flex; flex-direction: column; background: linear-gradient(180deg, #F9FEFF 0%, #F1F3F3 26%, #9EA3A3 62%, #3B4040 86%, #141817 100%)">
-    <div style="position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E'); opacity: {{ grain }}"></div>
+<main id="top" class="wrap" style="gap:24px">
 
-    <header style="position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 26px clamp(20px, 5vw, 64px)">
-      <a href="#top" style="display: flex; align-items: center"><img src="uploads/logoloomvale.svg" alt="loomvale." style="height: 21px; width: auto; display: block"></a>
-      <div style="position: relative; display: flex; align-items: center">
-        <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation" style="display: none">
-        <label for="nav-toggle" class="nav-toggle" aria-label="Open navigation menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </label>
-        <nav class="nav-links">
-          <a href="#services" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none" style-hover="text-decoration: underline; text-underline-offset: 4px">services</a>
-          <a href="#about" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none" style-hover="text-decoration: underline; text-underline-offset: 4px">about</a>
-          <a href="#contact" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none" style-hover="text-decoration: underline; text-underline-offset: 4px">contact</a>
-        </nav>
+<section class="hero" aria-label="Intro">
+  <div class="hero-screen">
+    <img src="assets/img/logo_tv.jpg" alt="loomvale. — wordmark on a warped TV screen" width="2000" height="763" fetchpriority="high">
+    <div class="scan lines" aria-hidden="true"></div>
+    <div class="scan vignette" aria-hidden="true"></div>
+    <div class="roll-bar" aria-hidden="true"></div>
+  </div>
+  <div class="hero-row">
+    <div class="hero-col hero-keywords">
+      <ul>
+        <li class="label">Keywords:</li>
+        <li>AI Automation</li>
+        <li>Corporate Identity</li>
+        <li>Design Agents</li>
+        <li>AI Product Integration</li>
+      </ul>
+      <div class="cities"><span>Vienna</span><span>Bratislava</span><span>Berlin</span></div>
+    </div>
+    <div class="hero-col hero-kl1k">
+      <div class="bubble" aria-hidden="true">Cut the bullshit.<span class="blink">_</span></div>
+      <div class="monitor">
+        <img src="assets/img/kl1k_rgb.png" alt="Kl1k, the Loomvale pixel mascot" width="768" height="768" class="flick">
+        <div class="scan lines" aria-hidden="true"></div>
+        <div class="scan vignette" aria-hidden="true"></div>
       </div>
-    </header>
-
-    <div style="position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px) clamp(70px, 10vh, 130px)">
-      <h1 style="font-family: 'Science Gothic', 'Geist', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(32.3px, 5.61vw, 78.2px); line-height: 1.14; letter-spacing: -0.02em; margin: 0; max-width: 15ch; text-wrap: balance; color: #020403">Creating AI-powered, autonomous design workflows for your product.</h1> 
-       <p style="margin: clamp(18px, 2.6vh, 28px) 0 0; max-width: 46ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: rgba(2, 4, 3, 0.78); text-wrap: balance">Product design, brand identity and AI integration for <span style="white-space: nowrap">fast-growing</span> tech companies, delivered at startup speed.</p>
-      <a href="mailto:loomvale@proton.me" style="margin-top: clamp(32px, 5vh, 54px); display: inline-flex; align-items: center; justify-content: center; padding: 17px 34px; border-radius: 14px; background: #020403; color: #F9FEFF; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; transition: background 220ms ease" style-hover="background: rgba(14, 14, 14, 0.8); text-decoration: none">Get in touch</a>
+      <a class="btn btn-outline" href="https://calendly.com/loomvale-design/15min" target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <div class="hero-copy">
+      <h1 class="rgb">AI-powered, autonomous design workflows.</h1>
+      <p>Loomvale is a full-stack design studio for fast-growing tech companies. We help teams turn great products into brands that look as good as they work, and, more and more, we help them rebuild their products and workflows around AI.</p>
     </div>
   </div>
-<!-- WHAT WE DO -->
-  <section style="background: #020403; color: #F9FEFF; padding: 26px 0; overflow: hidden">
-    <div style="display: flex; align-items: center; gap: clamp(20px, 4vw, 48px)">
-     <span style="flex: none; padding-left: clamp(20px, 5vw, 64px); font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap">What we do:</span>
-      <div style="flex: 1; overflow: hidden; position: relative; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)">
-        <div style="display: flex; width: max-content; align-items: center; gap: clamp(40px, 6vw, 84px); animation: lv-marquee linear infinite; animation-duration: {{ marqueeDur }}">
-          <span style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">Design systems</span>
-          <span style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">AI workflows</span>
-          <span style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">AI-Design agents</span>
-          <span style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">Gen-UI</span>
-          <span style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">AI-Motion Pipelines</span>
-          <span style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">Brand identity</span>
-          <span aria-hidden="true" style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">Design systems</span>
-          <span aria-hidden="true" style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">AI workflows</span>
-          <span aria-hidden="true" style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">AI-Design agents</span>
-          <span aria-hidden="true" style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">Gen-UI</span>
-          <span aria-hidden="true" style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">AI-Motion Pipelines</span>
-          <span aria-hidden="true" style="font-family: 'Science Gothic', Geist, sans-serif; font-style: italic; font-weight: 400; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.01em; white-space: nowrap; opacity: 0.92">Brand identity</span>
+</section>
+
+<section id="services" class="services" aria-labelledby="services-title">
+  <div class="services-head">
+    <h2 id="services-title" class="h-section rgb">AI-integration for product's improved user journey.</h2>
+    <span class="tag"><span class="dot flick" aria-hidden="true"></span>Clients' favourite</span>
+  </div>
+  <div class="cards">
+    <article class="lglass"><h3>Full-stack AI integration</h3><p>Instead of sprinkling AI on top of old flows, we redesign the experience around it from the ground up.</p></article>
+    <article class="lglass"><h3>UI for AI</h3><p>Generative UI system &amp; handoff: components, adaptation rules, full user-specific generated UI.</p></article>
+    <article class="lglass"><h3>Product Consultation</h3><p>AI opportunity map, ranked by user value and effort.</p></article>
+  </div>
+</section>
+
+<section id="agent" class="services" aria-labelledby="agent-title">
+  <div class="services-head">
+    <h2 id="agent-title" class="h-section rgb">Designer-level consistency without a full-time hire.</h2>
+  </div>
+  <div class="cards">
+    <article class="lglass"><h3>From scratch</h3><p>Logo, corporate identity, design system, first 20 screens, and Claude connected to your Figma.</p></article>
+    <article class="lglass"><h3>You have a brand</h3><p>A design system built on your existing brand, plus the AI agent set up.</p></article>
+    <article class="lglass"><h3>You have both</h3><p>Agent set up on your established brand and design system.</p></article>
+  </div>
+</section>
+
+<section id="work" class="work" aria-labelledby="work-title">
+  <h2 id="work-title">Selected work</h2>
+  <div class="work-grid">
+    <a class="case" href="#work">
+      <div class="case-media"><img src="assets/img/wallet.jpg" alt="Wallet App screens on two phones" width="1300" height="757" loading="lazy"><div class="scan lines" aria-hidden="true"></div></div>
+      <div class="case-meta"><span>Wallet App</span><span>P2P fintech</span></div>
+    </a>
+    <a class="case" href="#work">
+      <div class="case-media"><img src="assets/img/abxplay.jpg" alt="ABXplay website on a laptop" width="1600" height="932" loading="lazy"><div class="scan lines" aria-hidden="true"></div></div>
+      <div class="case-meta"><span>ABXplay</span><span>B2B iGaming</span></div>
+    </a>
+    <a class="case" href="#work">
+      <div class="case-media"><img src="assets/img/perspective.jpg" alt="Perspective AI mobile screens" width="1600" height="932" loading="lazy"><div class="scan lines" aria-hidden="true"></div></div>
+      <div class="case-meta"><span>Perspective AI</span><span>AI web3 platform</span></div>
+    </a>
+    <a class="case" href="#work">
+      <div class="case-media"><img src="assets/img/deepcoin.jpg" alt="DeepCoin website on a laptop" width="1600" height="932" loading="lazy"><div class="scan lines" aria-hidden="true"></div></div>
+      <div class="case-meta"><span>DeepCoin</span><span>Decentralized network</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="manifesto" aria-label="Manifesto">
+  <p class="rgb">Human creativity with the<br>efficiency of a machine.</p>
+</section>
+
+<section id="brief" class="brief" aria-labelledby="brief-title">
+  <div class="brief-intro">
+    <h2 id="brief-title" class="h-section">Tell us what you're building.</h2>
+    <p>A few lines are enough. We'll come back with questions, a fixed-scope proposal and a timeline.</p>
+  </div>
+  <form id="brief-form" aria-labelledby="brief-title" novalidate>
+    <div class="fields">
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
+      <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+      <div class="field"><label for="f-site">Website</label><input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="https://"></div>
+    </div>
+    <fieldset>
+      <legend>What do you need?</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="need" value="AI integration">AI integration</label>
+        <label class="chip"><input type="checkbox" name="need" value="UI for AI">UI for AI</label>
+        <label class="chip"><input type="checkbox" name="need" value="Product consultation">Product consultation</label>
+        <label class="chip"><input type="checkbox" name="need" value="Brand + design system">Brand + design system</label>
+        <label class="chip"><input type="checkbox" name="need" value="AI design agent">AI design agent</label>
+        <label class="chip"><input type="checkbox" name="need" value="Website">Website</label>
+        <label class="chip"><input type="checkbox" name="need" value="Something else">Something else</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Budget</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="budget" value="Under €3k">Under €3k</label>
+        <label class="chip"><input type="radio" name="budget" value="€3k–8k">€3k–8k</label>
+        <label class="chip"><input type="radio" name="budget" value="€8k–15k">€8k–15k</label>
+        <label class="chip"><input type="radio" name="budget" value="€15k+">€15k+</label>
+        <label class="chip"><input type="radio" name="budget" value="Not sure yet">Not sure yet</label>
+      </div>
+    </fieldset>
+    <div class="field"><label for="f-msg">About the project</label><textarea id="f-msg" name="message" rows="5" placeholder="What are you building, and what should change?"></textarea></div>
+    <div class="form-foot">
+      <label class="consent"><input id="f-consent" type="checkbox" name="consent" required><span>I agree to the <a href="privacy.html">privacy policy</a></span></label>
+      <button class="btn btn-solid" type="submit">Send brief</button>
+    </div>
+    <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+</main>
+
+<footer id="contact" class="site-footer">
+  <div class="footer-top">
+    <div class="footer-contact">
+      <div class="footer-id">
+        <img src="assets/img/kl1k_dither.png" alt="" width="96" height="96">
+        <div class="footer-links">
+          <a href="mailto:ivan@loomvale.design">ivan@loomvale.design</a>
+          <a href="https://t.me/loomvale_manager" target="_blank" rel="noopener">t.me/loomvale_manager</a>
+          <a href="https://instagram.com/the_kl1k" target="_blank" rel="noopener">instagram.com/the_kl1k</a>
         </div>
       </div>
+      <a class="btn btn-solid" href="https://calendly.com/loomvale-design/15min" target="_blank" rel="noopener">Book a call</a>
     </div>
-  </section>
+    <div class="footer-nav">
+      <nav aria-label="Studio">
+        <span class="head">Studio</span>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#brief">Contact</a>
+      </nav>
+      <nav aria-label="Legal">
+        <span class="head">Legal</span>
+        <a href="imprint.html">Imprint (Impressum)</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms &amp; conditions</a>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year">2026</span> Loomvale. All rights reserved.</span>
+    <span class="cities">Vienna · Bratislava · Berlin</span>
+  </div>
+</footer>
 
-
-  <!-- ABOUT -->
-  <section id="about" style="max-width: 1240px; margin: 0 auto; padding: clamp(84px, 11vw, 150px) clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: clamp(32px, 6vw, 90px)">
-    <div style="flex: 1 1 320px; min-width: 260px">
-      <span style="display: inline-flex; align-items: center; gap: 9px; padding: 10px 20px; border-radius: 999px; background: rgba(2, 4, 3, 0.06); font-size: 13px; font-weight: 500; color: rgba(2, 4, 3, 0.72)"><span style="width: 6px; height: 6px; border-radius: 50%; background: #020403; display: block"></span>About</span>
-      <h2 style="font-family: 'Science Gothic', 'Geist', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.12; letter-spacing: -0.02em; margin: 14px 0 0">Meaningful AI in your product or business.</h2>
-    </div>
-    <div style="flex: 1 1 360px; min-width: 280px; max-width: 620px; display: flex; align-items: flex-end">
-      <p style="margin: 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.62; color: rgba(2, 4, 3, 0.68); text-wrap: pretty">Loomvale is a full-stack design studio based in Vienna. We work with fast-growing tech companies, especially in complex B2B markets where clarity sells. We design products, brands and workflows around AI from the ground up, so AI creates value that didn't exist before and gets better with every model upgrade, instead of becoming one more feature nobody clicks.</p>
-    </div>
-  </section>
-
-  <!-- INDUSTRIES -->
-  <section style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px) clamp(84px, 11vw, 150px)">
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: clamp(36px, 5vw, 60px)">
-      <span style="display: inline-flex; align-items: center; gap: 9px; padding: 10px 20px; border-radius: 999px; background: rgba(2, 4, 3, 0.06); font-size: 13px; font-weight: 500; color: rgba(2, 4, 3, 0.72)"><span style="width: 6px; height: 6px; border-radius: 50%; background: #020403; display: block"></span>Industries</span>
-      <span style="display: inline-flex; align-items: center; padding: 11px 24px; border-radius: 999px; background: rgba(2, 4, 3, 0.06); font-size: clamp(18px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em">Working with founders:</span>
-    </div>
-    <div style="display: flex; gap: clamp(18px, 4vw, 64px); align-items: stretch">
-      <div style="flex: 1 1 44%; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 1.6vw, 20px)">
-        <sc-for list="{{ industries }}" as="ind" hint-placeholder-count="5">
-          <button type="button" onClick="{{ ind.select }}" onMouseEnter="{{ ind.select }}" style="{{ ind.style }}">{{ ind.name }}</button>
-        </sc-for>
-      </div>
-      <div style="flex: 1 1 56%; position: relative; border-radius: 20px; overflow: hidden; background: #F9FEFF; min-height: clamp(240px, 34vw, 460px)">
-        <div style="position: absolute; inset: 0; transition: opacity 380ms ease; opacity: {{ panel.robotics }}"><image-slot id="lv-robotics" shape="rect" src="uploads/card.png" placeholder="Robotics — product photo"></image-slot></div>
-        <div style="position: absolute; inset: 0; transition: opacity 380ms ease; opacity: {{ panel.ai }}"><image-slot id="lv-ai" shape="rect" src="uploads/star.png" placeholder="AI — abstract particle graphic"></image-slot></div>
-        <div style="position: absolute; inset: 0; transition: opacity 380ms ease; opacity: {{ panel.biotech }}"><image-slot id="lv-biotech" shape="rect" src="uploads/pill.png" placeholder="Biotech — lab imagery"></image-slot></div>
-        <div style="position: absolute; inset: 0; transition: opacity 380ms ease; opacity: {{ panel.energy }}"><image-slot id="lv-energy" shape="rect" src="uploads/coin.png" placeholder="Energy — site photo"></image-slot></div>
-        <div style="position: absolute; inset: 0; transition: opacity 380ms ease; opacity: {{ panel.deeptech }}"><image-slot id="lv-deeptech" shape="rect" src="uploads/ssd.png" placeholder="Deep Tech — hardware detail"></image-slot></div>
-      </div>
-    </div>
-  </section>
-
- <!-- SERVICES -->
-  <section id="services" style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px) clamp(84px, 11vw, 150px)">
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(20px, 4vw, 56px); margin-bottom: clamp(36px, 5vw, 60px)">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-        <span style="display: inline-flex; align-items: center; gap: 9px; padding: 10px 20px; border-radius: 999px; background: rgba(2, 4, 3, 0.06); font-size: 13px; font-weight: 500; color: rgba(2, 4, 3, 0.72)"><span style="width: 6px; height: 6px; border-radius: 50%; background: #020403; display: block"></span>Services</span>
-        <span style="display: inline-flex; align-items: center; padding: 11px 24px; border-radius: 999px; background: rgba(2, 4, 3, 0.06); font-size: clamp(18px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em">Built around AI:</span>
-      </div>
-      <p style="flex: 1 1 340px; max-width: 460px; margin: 0; font-size: 16px; line-height: 1.6; color: rgba(2, 4, 3, 0.6); text-wrap: pretty">Find where AI creates real value in your product, design the interface that unlocks it, or get a brand and design system with an AI agent that keeps building screens for you.</p>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(16px, 2vw, 24px)">
-      <article style="background: rgba(2, 4, 3, 0.06); border-radius: 22px; padding: clamp(24px, 2.4vw, 34px); display: flex; flex-direction: column; min-height: 380px">
-        <div style="display: flex; align-items: flex-start; justify-content: space-between">
-          <span style="width: 7px; height: 7px; border-radius: 50%; background: #020403; display: block; margin-top: 6px"></span>
-          <span style="font-size: 15px; font-weight: 300; color: rgba(2, 4, 3, 0.3); letter-spacing: 0.04em">01</span>
-        </div>
-        <h3 style="font-size: clamp(21px, 2vw, 26px); font-weight: 500; letter-spacing: -0.02em; margin: clamp(40px, 6vw, 72px) 0 12px">AI Transformation</h3>
-        <p style="margin: 0 0 26px; font-size: 15px; line-height: 1.58; color: rgba(2, 4, 3, 0.62); text-wrap: pretty">We don’t sprinkle AI on top of old flows. We find where it creates value that didn’t exist before, not just where it saves a click, and turn that into a product direction your team can build.</p>
-        <ul style="list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(2, 4, 3, 0.1); padding-top: 20px">
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)">Workshop and AI-native concepts</li>
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)">In 3 weeks</li>
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)">Starting at $4,900</li>
-        </ul>
-        <br>
-        <ul style="list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(2, 4, 3, 0.1); padding-top: 20px">
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)"><b>AI opportunity map</b>, ranked by user value</li>
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)"><b>Clickable prototype</b> and roadmap</li>
-        </ul>
-      </article>
-      <article style="background: rgba(2, 4, 3, 0.06); border-radius: 22px; padding: clamp(24px, 2.4vw, 34px); display: flex; flex-direction: column; min-height: 380px">
-        <div style="display: flex; align-items: flex-start; justify-content: space-between">
-          <span style="width: 7px; height: 7px; border-radius: 50%; background: #020403; display: block; margin-top: 6px"></span>
-          <span style="font-size: 15px; font-weight: 300; color: rgba(2, 4, 3, 0.3); letter-spacing: 0.04em">02</span>
-        </div>
-        <h3 style="font-size: clamp(21px, 2vw, 26px); font-weight: 500; letter-spacing: -0.02em; margin: clamp(40px, 6vw, 72px) 0 12px">UI for AI</h3>
-        <p style="margin: 0 0 26px; font-size: 15px; line-height: 1.58; color: rgba(2, 4, 3, 0.62); text-wrap: pretty">We design the product layer that unlocks what the model can actually do, so every user sees exactly what they need: the CFO sees cash flow, the sales rep sees today’s deals, etc. </p>
-        <ul style="list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(2, 4, 3, 0.1); padding-top: 20px">
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)">Research to handoff in 4 stages</li>
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)">From 5 weeks</li>
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)">Starting at $8,900</li>
-        </ul>
-        <br>
-        <ul style="list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(2, 4, 3, 0.1); padding-top: 20px">
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)"><b>Generative UI</b> that adapts to role and intent</li>
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)"><b>AI states</b>: thinking, errors, sources</li>
-        </ul>
-      </article>
-      <article style="background: rgba(2, 4, 3, 0.06); border-radius: 22px; padding: clamp(24px, 2.4vw, 34px); display: flex; flex-direction: column; min-height: 380px">
-        <div style="display: flex; align-items: flex-start; justify-content: space-between">
-          <span style="width: 7px; height: 7px; border-radius: 50%; background: #020403; display: block; margin-top: 6px"></span>
-          <span style="font-size: 15px; font-weight: 300; color: rgba(2, 4, 3, 0.3); letter-spacing: 0.04em">03</span>
-        </div>
-        <h3 style="font-size: clamp(21px, 2vw, 26px); font-weight: 500; letter-spacing: -0.02em; margin: clamp(40px, 6vw, 72px) 0 12px">Brand + AI design agent</h3>
-        <p style="margin: 0 0 26px; font-size: 15px; line-height: 1.58; color: rgba(2, 4, 3, 0.62); text-wrap: pretty">Your identity and design system in Figma, plus Claude connected to it. Your team asks for a new screen in plain words, and the agent builds it from your components. No designer on retainer.</p>
-        <ul style="list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(2, 4, 3, 0.1); padding-top: 20px">
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)">Brand identity and Figma design system</li>
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)">From 4 weeks</li>
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)">Starting at $7,900</li>
-        </ul>
-        <br>
-        <ul style="list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(2, 4, 3, 0.1); padding-top: 20px">
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)"><b>Claude</b> set up with your system’s rules</li>
-          <li style="font-size: 14px; color: rgba(2, 4, 3, 0.78)"><b>Agent setup only</b>: from $1,900</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- MANIFESTO -->
-  <section style="position: relative; background: #020403; color: #F9FEFF; overflow: hidden">
-    <div style="position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n2%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n2)%22/%3E%3C/svg%3E'); opacity: {{ grain }}"></div>
-    <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: clamp(84px, 11vw, 150px) clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: clamp(32px, 6vw, 90px); align-items: flex-end">
-      <div style="flex: 1 1 480px">
-        <span style="display: inline-flex; align-items: center; gap: 9px; padding: 10px 20px; border-radius: 999px; background: rgba(228, 228, 228, 0.76); font-size: 13px; font-weight: 500; color: rgba(2, 4, 3, 0.72)"><span style="width: 6px; height: 6px; border-radius: 50%; background: #020403; display: block"></span>Manifesto</span>
-        <h2 style="font-family: 'Science Gothic', 'Geist', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(32px, 4.8vw, 66px); line-height: 1.1; letter-spacing: -0.02em; margin: 16px 0 0; max-width: 22ch">Human creativity with the<br>scaling of a machine.</h2>
-      </div>
-      <div style="flex: 1 1 300px; max-width: 420px; display: flex; flex-direction: column; gap: 26px; align-items: flex-start">
-        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: rgba(249, 254, 255, 0.66); text-wrap: pretty">At Loomvale, we believe that bridging the gap between innovation and creativity is something that gets you far ahead of the competition.
-        </p>
-        <a href="mailto:loomvale@proton.me" style="display: inline-flex; align-items: center; padding: 16px 32px; border-radius: 14px; background: #F9FEFF; color: #020403; font-size: 15px; font-weight: 500; text-decoration: none; transition: opacity 200ms ease" style-hover="opacity: 0.86; text-decoration: none; color: #020403">Get to know us</a>
-      </div>
-    </div>
-  </section>
-
-   <!-- CONTACT CTA -->
-  <section id="contact" style="text-align: center; padding: clamp(96px, 13vw, 180px) clamp(20px, 5vw, 64px); display: flex; flex-direction: column; align-items: center; gap: clamp(30px, 4vw, 46px)">
-    <div style="display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2vw, 22px)">
-      <h2 style="font-family: 'Science Gothic', 'Geist', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(32px, 5.4vw, 74px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; max-width: 20ch">Let's make AI generate value for your business.</h2>
-      <p style="margin: 0; max-width: 48ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: rgba(2, 4, 3, 0.62); text-wrap: balance">We’ll tell you honestly where AI can make a real difference in your product, and where it can’t.</p>
-    </div>
-    <a href="mailto:loomvale@proton.me?subject=Discovery%20call" style="display: inline-flex; align-items: center; padding: 18px 36px; border-radius: 14px; background: #020403; color: #F9FEFF; font-size: 15px; font-weight: 500; text-decoration: none; transition: opacity 200ms ease" style-hover="opacity: 0.86; text-decoration: none; color: #F9FEFF">Book a discovery call</a>
-  </section>
-
-  <!-- FOOTER -->
-  <footer style="background: #020403; color: #F9FEFF; padding: clamp(56px, 7vw, 92px) clamp(20px, 5vw, 64px) 28px">
-    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(36px, 6vw, 96px)">
-      <div style="flex: 1 1 260px">
-        <img src="uploads/logoloomvale.svg" alt="loomvale." style="height: 24px; width: auto; display: block; filter: invert(1)">
-        <p style="margin: 20px 0 0; max-width: 260px; font-size: 14px; line-height: 1.6; color: rgba(249, 254, 255, 0.5)">Packaging and selling hard technology.</p>
-      </div>
-      <div style="flex: 0 1 160px">
-        <div style="font-size: 13px; font-weight: 700; margin-bottom: 16px">Locations</div>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: rgba(249, 254, 255, 0.6)">
-          <span>Berlin</span><span>Vienna</span><span>Bratislava</span>
-        </div>
-      </div>
-      <div style="flex: 0 1 160px">
-        <div style="font-size: 13px; font-weight: 700; margin-bottom: 16px">Navigate</div>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
-          <a href="#services" style="color: rgba(249, 254, 255, 0.6); text-decoration: none" style-hover="color: #F9FEFF; text-decoration: underline">Services</a>
-          <a href="#about" style="color: rgba(249, 254, 255, 0.6); text-decoration: none" style-hover="color: #F9FEFF; text-decoration: underline">About</a>
-          <a href="#contact" style="color: rgba(249, 254, 255, 0.6); text-decoration: none" style-hover="color: #F9FEFF; text-decoration: underline">Contact</a>
-        </div>
-      </div>
-      <div style="flex: 0 1 160px">
-        <div style="font-size: 13px; font-weight: 700; margin-bottom: 16px">Touch Points</div>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
-          <a href="https://www.instagram.com/loomvale.xyz" style="color: rgba(249, 254, 255, 0.6); text-decoration: none" style-hover="color: #F9FEFF; text-decoration: underline">Instagram</a>
-          <a href="https://t.me/loomvale_manager" style="color: rgba(249, 254, 255, 0.6); text-decoration: none" style-hover="color: #F9FEFF; text-decoration: underline">Telegram</a>
-          <a href="mailto:loomvale@proton.me" style="color: rgba(249, 254, 255, 0.6); text-decoration: none" style-hover="color: #F9FEFF; text-decoration: underline">Email</a>
-        </div>
-      </div>
-    </div>
-    <div style="max-width: 1240px; margin: clamp(48px, 6vw, 76px) auto 0; padding-top: 22px; border-top: 1px solid rgba(249, 254, 255, 0.14); display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; font-size: 13px; color: rgba(249, 254, 255, 0.44)">
-      <span>© 2026 Loomvale. All rights reserved.</span>
-      <div style="display: flex; flex-wrap: wrap; gap: 24px">
-        <a href="https://www.loomvale.xyz/cookie-policy" style="color: #020403; text-decoration: none" style-hover="color: #F9FEFF; text-decoration: underline">Cookie policy</a>
-        <a href="https://www.loomvale.xyz/terms" style="color: #020403; text-decoration: none" style-hover="color: #F9FEFF; text-decoration: underline">Terms</a>
-        <a href="https://www.loomvale.xyz/privacy" style="color: #020403; text-decoration: none" style-hover="color: #F9FEFF; text-decoration: underline">Privacy</a>
-      </div>
-    </div>
-  </footer>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;grain&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.42,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.02,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Texture&quot;},&quot;marqueeSeconds&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:34,&quot;min&quot;:12,&quot;max&quot;:80,&quot;step&quot;:2,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;autoRotate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
-const NAMES = [
-  ["FinTech", "robotics"],
-  ["AI", "ai"],
-  ["BioTech", "biotech"],
-  ["Blockchain", "energy"],
-  ["Automotive", "deeptech"]
-];
+</div>
 
-class Component extends DCLogic {
-  state = { active: 1, paused: false };
+<script>
+(function () {
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
 
-  componentDidMount() {
-    this.timer = setInterval(() => {
-      if (this.props.autoRotate === false || this.state.paused) return;
-      this.setState(s => ({ active: (s.active + 1) % NAMES.length }));
-    }, 3200);
-  }
-
-  componentWillUnmount() { clearInterval(this.timer); }
-
-  renderVals() {
-    const active = this.state.active;
-    const panel = {};
-    NAMES.forEach(([, key], i) => { panel[key] = i === active ? 1 : 0; });
-
-    const industries = NAMES.map(([name], i) => ({
-      name,
-      select: () => this.setState({ active: i, paused: true }),
-      style: [
-        "appearance: none",
-        "background: none",
-        "border: 0",
-        "padding: 0",
-        "margin: 0",
-        "cursor: pointer",
-        "text-align: left",
-        "font-family: inherit",
-        "letter-spacing: -0.02em",
-        "line-height: 1.15",
-        "transition: color 260ms ease, font-weight 260ms ease",
-        "font-size: clamp(24px, 4.2vw, 54px)",
-        i === active ? "font-weight: 500" : "font-weight: 400",
-        i === active ? "color: #020403" : "color: rgba(2, 4, 3, 0.26)"
-      ].join("; ")
-    }));
-
-    return {
-      industries,
-      panel,
-      grain: this.props.grain ?? 0.42,
-      marqueeDur: (this.props.marqueeSeconds ?? 34) + "s"
-    };
-  }
-}
+  // Brief form: opens the visitor's email app with the brief filled in.
+  var form = document.getElementById('brief-form');
+  var note = document.getElementById('form-note');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var email = form.elements.email.value.trim();
+    var consent = form.elements.consent.checked;
+    if (!name || !email || !/^\S+@\S+\.\S+$/.test(email)) {
+      note.textContent = 'Please add your name and a valid email.';
+      (name ? form.elements.email : form.elements.name).focus();
+      return;
+    }
+    if (!consent) {
+      note.textContent = 'Please agree to the privacy policy first.';
+      form.elements.consent.focus();
+      return;
+    }
+    var needs = Array.prototype.slice.call(form.querySelectorAll('input[name="need"]:checked')).map(function (i) { return i.value; });
+    var budget = form.querySelector('input[name="budget"]:checked');
+    var body = [
+      'Name: ' + name,
+      'Email: ' + email,
+      'Website: ' + (form.elements.website.value.trim() || '—'),
+      'What we need: ' + (needs.length ? needs.join(', ') : '—'),
+      'Budget: ' + (budget ? budget.value : '—'),
+      '',
+      form.elements.message.value.trim()
+    ].join('\n');
+    var href = 'mailto:ivan@loomvale.design'
+      + '?subject=' + encodeURIComponent('Project brief — ' + name)
+      + '&body=' + encodeURIComponent(body);
+    window.location.href = href;
+    note.textContent = 'Your email app should open with the brief filled in. If it doesn\'t, write to ivan@loomvale.design.';
+  });
+})();
 </script>
 </body>
 </html>
