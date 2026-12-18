@@ -61,8 +61,8 @@
       <a class="btn btn-outline" href="https://calendly.com/loomvale-design/15min" target="_blank" rel="noopener">Book a call</a>
     </div>
     <div class="hero-copy">
-      <h1 class="rgb">AI-powered, autonomous design workflows.</h1>
-      <p>Loomvale is a full-stack design studio for fast-growing tech companies. We help teams turn great products into brands that look as good as they work, and, more and more, we help them rebuild their products and workflows around AI.</p>
+      <h1 class="rgb">Designer-level consistency without a full-time hire.</h1>
+      <p>Loomvale is a full-stack design studio for fast-growing tech companies. We build your brand, design system and product UI, then connect an AI agent to your Figma, so every new screen stays on-brand. <a href="#agent">Fixed-price packages from €1,900</a>.</p>
     </div>
   </div>
 </section>
@@ -81,35 +81,38 @@
 
 <section id="agent" class="services" aria-labelledby="agent-title">
   <div class="services-head">
-    <h2 id="agent-title" class="h-section rgb">Designer-level consistency without a full-time hire.</h2>
+    <h2 id="agent-title" class="h-section rgb">Three packages. Fixed price.</h2>
   </div>
+  <!-- Prices mirror CONFIG.PRICES in the calculator (intro.loomvale.design). Change both together. -->
   <div class="cards">
-    <article class="lglass"><h3>From scratch</h3><p>Logo, corporate identity, design system, first 20 screens, and Claude connected to your Figma.</p></article>
-    <article class="lglass"><h3>You have a brand</h3><p>A design system built on your existing brand, plus the AI agent set up.</p></article>
-    <article class="lglass"><h3>You have both</h3><p>Agent set up on your established brand and design system.</p></article>
+    <article class="lglass"><h3>From scratch</h3><p>Logo, corporate identity, design system, first 20 screens, and Claude connected to your Figma.</p><p class="price">€7,900 <span>fixed price</span></p></article>
+    <article class="lglass"><h3>You have a brand</h3><p>A design system built on your existing brand, plus the AI agent set up.</p><p class="price">€3,900 <span>fixed price</span></p></article>
+    <article class="lglass"><h3>You have both</h3><p>Agent set up on your established brand and design system.</p><p class="price">€1,900 <span>fixed price</span></p></article>
   </div>
+  <p class="note">Not sure which one fits? <a href="https://intro.loomvale.design/">Take the 60-second calculator</a>: it shows how many hours and euros an AI design agent would save your team.</p>
 </section>
 
 <section id="work" class="work" aria-labelledby="work-title">
   <h2 id="work-title">Selected work</h2>
   <div class="work-grid">
-    <a class="case" href="#work">
+    <a class="case" href="work.html#wallet-app">
       <div class="case-media"><img src="assets/img/wallet.jpg" alt="Wallet App screens on two phones" width="1300" height="757" loading="lazy"><div class="scan lines" aria-hidden="true"></div></div>
       <div class="case-meta"><span>Wallet App</span><span>P2P fintech</span></div>
     </a>
-    <a class="case" href="#work">
+    <a class="case" href="work.html#abxplay">
       <div class="case-media"><img src="assets/img/abxplay.jpg" alt="ABXplay website on a laptop" width="1600" height="932" loading="lazy"><div class="scan lines" aria-hidden="true"></div></div>
       <div class="case-meta"><span>ABXplay</span><span>B2B iGaming</span></div>
     </a>
-    <a class="case" href="#work">
+    <a class="case" href="work.html#perspective-ai">
       <div class="case-media"><img src="assets/img/perspective.jpg" alt="Perspective AI mobile screens" width="1600" height="932" loading="lazy"><div class="scan lines" aria-hidden="true"></div></div>
       <div class="case-meta"><span>Perspective AI</span><span>AI web3 platform</span></div>
     </a>
-    <a class="case" href="#work">
+    <a class="case" href="work.html#deepcoin">
       <div class="case-media"><img src="assets/img/deepcoin.jpg" alt="DeepCoin website on a laptop" width="1600" height="932" loading="lazy"><div class="scan lines" aria-hidden="true"></div></div>
       <div class="case-meta"><span>DeepCoin</span><span>Decentralized network</span></div>
     </a>
   </div>
+  <a class="more" href="work.html">All work, with details →</a>
 </section>
 
 <section class="manifesto" aria-label="Manifesto">
@@ -169,6 +172,7 @@
           <a href="mailto:ivan@loomvale.design">ivan@loomvale.design</a>
           <a href="https://t.me/loomvale_manager" target="_blank" rel="noopener">t.me/loomvale_manager</a>
           <a href="https://instagram.com/the_kl1k" target="_blank" rel="noopener">instagram.com/the_kl1k</a>
+          <a href="https://www.linkedin.com/company/loomvale/" target="_blank" rel="noopener">linkedin.com/company/loomvale</a>
         </div>
       </div>
       <a class="btn btn-solid" href="https://calendly.com/loomvale-design/15min" target="_blank" rel="noopener">Book a call</a>
@@ -178,7 +182,10 @@
         <span class="head">Studio</span>
         <a href="#services">Services</a>
         <a href="#work">Work</a>
+        <a href="work.html">All work</a>
         <a href="#brief">Contact</a>
+        <a href="https://intro.loomvale.design/">Cost calculator</a>
+        <a href="https://portfolio.loomvale.design/">For agencies</a>
       </nav>
       <nav aria-label="Legal">
         <span class="head">Legal</span>
@@ -202,7 +209,12 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 
-  // Brief form: opens the visitor's email app with the brief filled in.
+  // Brief form.
+  // FORM_ENDPOINT empty (as now): the form opens the visitor's email app with the brief filled in.
+  // FORM_ENDPOINT set to a form-service URL (for example a Formspree form address): the brief is
+  // sent straight from the page, and the email app is only the fallback if sending fails.
+  // Before you set it, update privacy.html: it says the form sends nothing to a server.
+  var FORM_ENDPOINT = '';
   var form = document.getElementById('brief-form');
   var note = document.getElementById('form-note');
   if (!form) return;
@@ -235,8 +247,36 @@
     var href = 'mailto:ivan@loomvale.design'
       + '?subject=' + encodeURIComponent('Project brief — ' + name)
       + '&body=' + encodeURIComponent(body);
-    window.location.href = href;
-    note.textContent = 'Your email app should open with the brief filled in. If it doesn\'t, write to ivan@loomvale.design.';
+    function openEmailApp() {
+      window.location.href = href;
+      note.textContent = 'Your email app should open with the brief filled in. If it doesn\'t, write to ivan@loomvale.design.';
+    }
+    if (!FORM_ENDPOINT) { openEmailApp(); return; }
+
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    note.textContent = 'Sending…';
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Project brief — ' + name,
+        name: name,
+        email: email,
+        website: form.elements.website.value.trim(),
+        needs: needs.join(', '),
+        budget: budget ? budget.value : '',
+        message: form.elements.message.value.trim()
+      })
+    }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      form.reset();
+      note.textContent = 'Thanks, your brief is with us. We\'ll come back with questions, a proposal and a timeline.';
+    }).catch(function () {
+      openEmailApp();
+    }).then(function () {
+      button.disabled = false;
+    });
   });
 })();
 </script>
